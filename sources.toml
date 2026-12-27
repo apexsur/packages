@@ -12,8 +12,8 @@
 [[source]]
 repo = "apexsur/pica"
 id = 1419241437
-# The terminal was called poopterm up to 26.12.5.
-packages = ["pica", "poopterm"]
+# The terminal Arara, whose program is ara. It was called poopterm up to 26.12.5.
+packages = ["arara", "poopterm"]
 formats = ["deb", "rpm"]
 
 [[source]]
