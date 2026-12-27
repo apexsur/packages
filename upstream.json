@@ -1,32 +1,32 @@
 [
   {
     "package": "pshellmaterial",
-    "repo": "poopware-laboratories/pShellMaterial",
+    "repo": "apexsur/pShellMaterial",
     "asset_pattern": "^pshellmaterial_[0-9A-Za-z.+~-]+_amd64\\.deb$"
   },
   {
     "package": "pshellmaterial",
-    "repo": "poopware-laboratories/pShellMaterial",
+    "repo": "apexsur/pShellMaterial",
     "asset_pattern": "^pshellmaterial_[0-9A-Za-z.+~-]+_arm64\\.deb$"
   },
   {
     "package": "pshellmaterial",
-    "repo": "poopware-laboratories/pShellMaterial",
+    "repo": "apexsur/pShellMaterial",
     "asset_pattern": "^pshellmaterial_[0-9A-Za-z.+~-]+_armhf\\.deb$"
   },
   {
     "package": "poopterm",
-    "repo": "poopware-laboratories/poopterm",
+    "repo": "apexsur/pica",
     "asset_pattern": "^poopterm_[0-9A-Za-z.+~-]+_amd64\\.deb$"
   },
   {
     "package": "poopterm",
-    "repo": "poopware-laboratories/poopterm",
+    "repo": "apexsur/pica",
     "asset_pattern": "^poopterm_[0-9A-Za-z.+~-]+_arm64\\.deb$"
   },
   {
     "package": "poopterm",
-    "repo": "poopware-laboratories/poopterm",
+    "repo": "apexsur/pica",
     "asset_pattern": "^poopterm_[0-9A-Za-z.+~-]+_armhf\\.deb$"
   },
   {

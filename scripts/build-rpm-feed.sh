@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT_DIR=${OUT_DIR:-"$ROOT/_site/rpm"}
-FEED_URL=${FEED_URL:-https://poopware-laboratories.github.io/pooplabs-apt-repo}
+FEED_URL=${FEED_URL:-https://apexsur.github.io/packages}
 mkdir -p "$OUT_DIR/packages"
 
 # Fall back to the copy that is already published, as build-feed.sh does, so that
@@ -45,10 +45,10 @@ while IFS= read -r entry; do
   [[ "$(rpm -qp --qf '%{NAME}' "$OUT_DIR/packages/$name")" == "$package" ]]
 done < <(jq -c '.[]' "$ROOT/rpm-upstream.json")
 createrepo_c "$OUT_DIR"
-cat > "$OUT_DIR/pooplabs.repo" <<'REPO'
-[pooplabs]
-name=Poop Labs RPM packages
-baseurl=https://poopware-laboratories.github.io/pooplabs-apt-repo/rpm/
+cat > "$OUT_DIR/apexsur.repo" <<'REPO'
+[apexsur]
+name=Apexsur RPM packages
+baseurl=https://apexsur.github.io/packages/rpm/
 enabled=1
 gpgcheck=0
 REPO

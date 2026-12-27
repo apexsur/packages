@@ -12,7 +12,7 @@ chmod 700 "$home"
 export GNUPGHOME=$home
 trap 'gpgconf --kill all 2>/dev/null || true; rm -rf "$home"' EXIT
 
-gpg --quick-generate-key 'Poop Labs APT Repository <apt@poopware-laboratories.invalid>' rsa4096 sign 10y
+gpg --quick-generate-key 'Apexsur APT Repository <apt@apexsur.invalid>' rsa4096 sign 10y
 
 fingerprint=$(gpg --list-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
 echo

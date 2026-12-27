@@ -17,7 +17,7 @@ ROOT=$PWD
 
 OUT_DIR=$(realpath -m "${OUT_DIR:-_site}")
 KEEP_VERSIONS=${KEEP_VERSIONS:-1}
-FEED_URL=${FEED_URL:-https://poopware-laboratories.github.io/pooplabs-apt-repo}
+FEED_URL=${FEED_URL:-https://apexsur.github.io/packages}
 SKIP_UPSTREAM=${SKIP_UPSTREAM:-0}
 
 log() { printf '%s\n' "$*" >&2; }
@@ -143,13 +143,13 @@ write_release() {
   archs=$(for f in debs/*.deb; do dpkg-deb -f "$f" Architecture; done | sort -u | paste -sd ' ' -)
   {
     cat <<RELEASE
-Origin: poopware-laboratories
-Label: Poop Labs APT Repository
+Origin: apexsur
+Label: Apexsur APT Repository
 Suite: stable
 Codename: stable
 Architectures: $archs
 Components: main
-Description: Debian and jailbreak packages maintained by poopware-laboratories
+Description: Debian and jailbreak packages maintained by apexsur
 Date: $(date -Ru)
 RELEASE
     local algo
@@ -172,8 +172,8 @@ sign_release() {
   [[ -n "${APT_GPG_PASSPHRASE:-}" ]] && pass=(--pinentry-mode loopback --passphrase "$APT_GPG_PASSPHRASE")
   gpg --batch --yes --quiet "${pass[@]}" --clearsign -o InRelease Release
   gpg --batch --yes --quiet "${pass[@]}" --armor --detach-sign -o Release.gpg Release
-  gpg --batch --yes --quiet --armor --export -o pooplabs.gpg.asc
-  gpg --batch --yes --quiet --export -o pooplabs.gpg
+  gpg --batch --yes --quiet --armor --export -o apexsur.gpg.asc
+  gpg --batch --yes --quiet --export -o apexsur.gpg
   rm -rf "$home"
 }
 

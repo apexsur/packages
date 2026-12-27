@@ -1,14 +1,14 @@
-# Poop Labs APT Repository
+# Apexsur APT Repository
 
-A flat APT package feed for Debian packages and jailbreak packages maintained by [Poopware Laboratories](https://github.com/poopware-laboratories).
+A flat APT package feed for Debian packages and jailbreak packages maintained by [apexsur](https://github.com/apexsur).
 
-The landing page, with one-tap add links and the current package list, is at <https://poopware-laboratories.github.io/pooplabs-apt-repo/>.
+The landing page, with one-tap add links and the current package list, is at <https://apexsur.github.io/packages/>.
 
 ## Add to a jailbroken iOS device
 
 Add this source in Cydia under **Sources → Edit → Add** (Sileo and Zebra work too):
 
-`https://poopware-laboratories.github.io/pooplabs-apt-repo/`
+`https://apexsur.github.io/packages/`
 
 The iOS packages in this feed use the `iphoneos-arm` architecture.
 
@@ -16,14 +16,24 @@ The iOS packages in this feed use the `iphoneos-arm` architecture.
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
-sudo curl -fsSL https://poopware-laboratories.github.io/pooplabs-apt-repo/pooplabs.gpg -o /etc/apt/keyrings/pooplabs.gpg
-echo 'deb [signed-by=/etc/apt/keyrings/pooplabs.gpg] https://poopware-laboratories.github.io/pooplabs-apt-repo/ ./' | sudo tee /etc/apt/sources.list.d/pooplabs.list
+sudo curl -fsSL https://apexsur.github.io/packages/apexsur.gpg -o /etc/apt/keyrings/apexsur.gpg
+echo 'deb [signed-by=/etc/apt/keyrings/apexsur.gpg] https://apexsur.github.io/packages/ ./' | sudo tee /etc/apt/sources.list.d/apexsur.list
 sudo apt update
 ```
 
 APT picks packages compatible with the machine's architecture.
 
-> The feed is signed only once the `APT_GPG_PRIVATE_KEY` secret is configured (see below). Until then `pooplabs.gpg` does not exist and the feed is unsigned; the landing page shows the matching instructions (`deb [trusted=yes] … ./`). Use `trusted=yes` only if you trust the repository and its maintainers.
+> The feed is signed only once the `APT_GPG_PRIVATE_KEY` secret is configured (see below). Until then `apexsur.gpg` does not exist and the feed is unsigned; the landing page shows the matching instructions (`deb [trusted=yes] … ./`). Use `trusted=yes` only if you trust the repository and its maintainers.
+
+## Moving from the old address
+
+The feed used to be at `poopware-laboratories.github.io/pooplabs-apt-repo`. That address no longer serves it, and GitHub Pages does not redirect after a rename. Remove the old source, then add the new one as shown above:
+
+```bash
+sudo rm -f /etc/apt/sources.list.d/pooplabs.list /etc/apt/keyrings/pooplabs.gpg /etc/yum.repos.d/pooplabs.repo
+```
+
+Do not leave the old source in place: it is no longer part of this project. In Cydia, Sileo or Zebra, delete the old source from the list of sources.
 
 ## How the feed is built
 
@@ -32,10 +42,10 @@ APT picks packages compatible with the machine's architecture.
 It:
 
 1. validates `debs/` — control data must be readable, files must be named `<package>_<version>_<architecture>.deb`, and a package/version/architecture can appear only once;
-2. imports packages from other repositories listed in `upstream.json` (currently the latest stable Poopterm `amd64` release), verifying the asset's SHA-256 digest when GitHub provides one. If an upstream is unreachable, the copy already published is kept;
+2. imports packages from other repositories listed in `upstream.json` (each repository's latest stable release, unless an entry pins a `release_tag`), verifying the asset's SHA-256 digest when GitHub provides one. If an upstream is unreachable, the copy already published is kept;
 3. keeps only the newest version of each package/architecture (`KEEP_VERSIONS`);
 4. writes `Packages` (`.gz`, `.bz2`, `.xz`) and a `Release` with MD5Sum, SHA1 and SHA256;
-5. signs the feed (`InRelease`, `Release.gpg`) and publishes the public key (`pooplabs.gpg`, `pooplabs.gpg.asc`) when `APT_GPG_PRIVATE_KEY` is set;
+5. signs the feed (`InRelease`, `Release.gpg`) and publishes the public key (`apexsur.gpg`, `apexsur.gpg.asc`) when `APT_GPG_PRIVATE_KEY` is set;
 6. renders `index.html` from `scripts/index.template.html` and the package list.
 
 The workflow runs on pushes to `main`, on demand, and hourly; the hourly run only deploys when the package index changed. Pull requests run `.github/workflows/validate.yml`, which builds the feed without publishing it.
@@ -61,7 +71,7 @@ Ripple desktop prereleases are pinned by `release_tag` in `upstream.json` and im
 `rpm-upstream.json` pins RPM release assets. `scripts/build-rpm-feed.sh` verifies GitHub SHA-256 digests and RPM package names, then builds `rpm/repodata` using createrepo_c in the same Pages deployment. The RPM feed is currently unsigned (`gpgcheck=0`). Add it with:
 
 ```sh
-sudo curl -fsSL https://poopware-laboratories.github.io/pooplabs-apt-repo/rpm/pooplabs.repo -o /etc/yum.repos.d/pooplabs.repo
+sudo curl -fsSL https://apexsur.github.io/packages/rpm/apexsur.repo -o /etc/yum.repos.d/apexsur.repo
 sudo dnf install ripple-native
 ```
 

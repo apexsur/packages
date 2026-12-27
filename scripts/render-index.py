@@ -55,19 +55,19 @@ def main():
     if signed:
         apt_setup = (
             "sudo install -d -m 0755 /etc/apt/keyrings\n"
-            f"sudo curl -fsSL {url}pooplabs.gpg -o /etc/apt/keyrings/pooplabs.gpg\n"
-            f"echo 'deb [signed-by=/etc/apt/keyrings/pooplabs.gpg] {url} ./' | sudo tee /etc/apt/sources.list.d/pooplabs.list\n"
+            f"sudo curl -fsSL {url}apexsur.gpg -o /etc/apt/keyrings/apexsur.gpg\n"
+            f"echo 'deb [signed-by=/etc/apt/keyrings/apexsur.gpg] {url} ./' | sudo tee /etc/apt/sources.list.d/apexsur.list\n"
             "sudo apt update"
         )
         trust_note = "The repository is signed. APT verifies every update against the key above."
     else:
         apt_setup = (
-            f"echo 'deb [trusted=yes] {url} ./' | sudo tee /etc/apt/sources.list.d/pooplabs.list\n"
+            f"echo 'deb [trusted=yes] {url} ./' | sudo tee /etc/apt/sources.list.d/apexsur.list\n"
             "sudo apt update"
         )
         trust_note = (
             "This repository is currently <strong>unsigned</strong>. "
-            "<code>trusted=yes</code> makes APT skip signature checks, so only use it if you trust Poop Labs."
+            "<code>trusted=yes</code> makes APT skip signature checks, so only use it if you trust apexsur."
         )
 
     mapping = {

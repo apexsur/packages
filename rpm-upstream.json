@@ -1,17 +1,17 @@
 [
   {
     "package": "pshellmaterial",
-    "repo": "poopware-laboratories/pShellMaterial",
+    "repo": "apexsur/pShellMaterial",
     "asset_pattern": "^pshellmaterial-[0-9.]+-[0-9]+\\.x86_64\\.rpm$"
   },
   {
     "package": "pshellmaterial",
-    "repo": "poopware-laboratories/pShellMaterial",
+    "repo": "apexsur/pShellMaterial",
     "asset_pattern": "^pshellmaterial-[0-9.]+-[0-9]+\\.aarch64\\.rpm$"
   },
   {
     "package": "poopterm",
-    "repo": "poopware-laboratories/poopterm",
+    "repo": "apexsur/pica",
     "asset_pattern": "^poopterm-[0-9.]+-[0-9]+\\.x86_64\\.rpm$"
   },
   {
