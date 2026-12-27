@@ -1,0 +1,31 @@
+# Repositories whose GitHub releases go into the feed.
+#
+#   repo      owner/name on GitHub
+#   id        its number on GitHub: gh api repos/<repo> --jq .id
+#             With it, a rename is followed, and nobody else who takes the old
+#             name can publish here.
+#   packages  names of the packages to take. Others in the release are ignored
+#   formats   what every release has to have: "deb", "rpm" or both
+#   tag       a fixed release, instead of the latest one that is no prerelease
+#   optional  true if the feed may do without it
+
+[[source]]
+repo = "apexsur/pica"
+id = 1419241437
+# The terminal was called poopterm up to 26.12.5.
+packages = ["pica", "poopterm"]
+formats = ["deb", "rpm"]
+
+[[source]]
+repo = "apexsur/pShellMaterial"
+id = 1495432040
+packages = ["pshellmaterial"]
+formats = ["deb", "rpm"]
+
+# Not public at the moment, so the feed does without it.
+[[source]]
+repo = "vgs499p/ripple-mac"
+tag = "v0.4.0-beta.6"
+packages = ["ripple-native"]
+formats = ["deb", "rpm"]
+optional = true

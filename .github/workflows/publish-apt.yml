@@ -2,15 +2,8 @@ name: Publish APT feed
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - 'debs/*.deb'
-      - 'upstream.json'
-      - 'rpm-upstream.json'
-      - 'CydiaIcon.png'
-      - 'scripts/**'
-      - '.github/workflows/publish-apt.yml'
+    branches: [main]
+    paths-ignore: ['README.md']
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
@@ -19,41 +12,35 @@ concurrency:
   group: github-pages
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     outputs:
       changed: ${{ steps.build.outputs.changed }}
+      problems: ${{ steps.build.outputs.problems }}
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
 
-      - name: Ensure Debian package tools are installed
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y dpkg-dev rpm createrepo-c
+      - name: Install the package tools
+        run: sudo apt-get update && sudo apt-get install -y dpkg-dev rpm createrepo-c
 
-      - name: Build APT feed
+      - name: Build the feed
         id: build
         env:
           GH_TOKEN: ${{ github.token }}
           APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
-          APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
-        run: scripts/build-feed.sh
+        run: python3 feed/build.py
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
   deploy:
     needs: build
-    # The hourly refresh only deploys when the package index actually changed.
+    # On schedule, only when there is something new.
     if: github.event_name != 'schedule' || needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     permissions:
@@ -63,6 +50,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v5
+
+  # A source that fails keeps its live packages and doesn't hold up the others,
+  # but the run turns red, so that somebody finds out.
+  sources:
+    needs: [build, deploy]
+    if: always() && needs.build.outputs.problems != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report the sources that failed
+        env:
+          PROBLEMS: ${{ needs.build.outputs.problems }}
+        run: |
+          echo "::error::$PROBLEMS"
+          exit 1

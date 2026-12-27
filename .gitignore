@@ -1,4 +1,6 @@
 _site/
+__pycache__/
 *.key
 *.asc
+!signing-key.asc
 .DS_Store

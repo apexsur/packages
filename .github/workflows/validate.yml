@@ -10,31 +10,33 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
 
-      - name: Ensure Debian package tools are installed
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y dpkg-dev rpm createrepo-c
+      - name: Install the package tools
+        run: sudo apt-get update && sudo apt-get install -y dpkg-dev rpm createrepo-c
 
-      - name: Lint scripts
-        run: |
-          shellcheck scripts/build-feed.sh scripts/build-rpm-feed.sh scripts/generate-signing-key.sh
-          python3 -m py_compile scripts/render-index.py
+      - name: Lint the shell script
+        run: shellcheck feed/setup-signing.sh
 
-      - name: Build feed (unsigned)
+      - name: Run the tests
+        run: python3 -m unittest discover -b -s feed
+
+      - name: Build the feed, without signing it
+        id: build
         env:
           GH_TOKEN: ${{ github.token }}
-          OUT_DIR: ${{ runner.temp }}/site
-        run: scripts/build-feed.sh
+        run: python3 feed/build.py --preview
 
-      - name: Check generated feed
+      - name: Fail if a source did
+        if: steps.build.outputs.problems != ''
         env:
-          OUT_DIR: ${{ runner.temp }}/site
+          PROBLEMS: ${{ steps.build.outputs.problems }}
         run: |
-          set -euo pipefail
-          cd "$OUT_DIR"
-          for f in Packages Packages.gz Packages.bz2 Packages.xz Release index.html; do test -s "$f"; done
-          grep -q '^Package: ' Packages
-          for f in $(sed -n 's/^Filename: //p' Packages); do test -s "$f"; done
+          echo "::error::$PROBLEMS"
+          exit 1
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: feed
+          path: _site
+          retention-days: 7
