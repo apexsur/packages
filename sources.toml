@@ -17,9 +17,10 @@ packages = ["arara", "poopterm"]
 formats = ["deb", "rpm"]
 
 [[source]]
-repo = "apexsur/pShellMaterial"
+repo = "apexsur/pShell"
 id = 1495432040
-packages = ["pshellmaterial"]
+# It was called pShellMaterial up to 26.12.6.
+packages = ["pshell"]
 formats = ["deb", "rpm"]
 
 # Not public at the moment, so the feed does without it.
